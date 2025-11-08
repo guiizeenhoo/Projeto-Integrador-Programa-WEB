@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ConnectaONG</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7f8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #4CAF50;
+    }
+    form div {
+      margin-bottom: 1rem;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 0.75rem;
+      text-align: left;
+    }
+    th {
+      background-color: #e9f5ec;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ConnectaONG</h1>
+    <p>Gestão de Voluntários e Doações</p>
+  </header>
+
+  <main>
+    <section id="voluntarios">
+      <h2>Cadastro de Voluntários</h2>
+      <form id="formVoluntario">
+        <div>
+          <label>Nome:</label>
+          <input type="text" id="nome" required />
+        </div>
+        <div>
+          <label>Email:</label>
+          <input type="email" id="email" required />
+        </div>
+        <div>
+          <label>Habilidades (separadas por vírgula):</label>
+          <input type="text" id="habilidades" placeholder="Ex: Comunicação, Logística" />
+        </div>
+        <div>
+          <label>Disponibilidade:</label>
+          <select id="disponibilidade">
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Fim de Semana</option>
+          </select>
+        </div>
+        <button type="submit">Cadastrar Voluntário</button>
+      </form>
+      <table id="listaVoluntarios">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Habilidades</th>
+            <th>Disponibilidade</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <hr />
+
+    <section id="doacoes">
+      <h2>Registro de Doações</h2>
+      <form id="formDoacao">
+        <div>
+          <label>Nome do Doador:</label>
+          <input type="text" id="doador" required />
+        </div>
+        <div>
+          <label>Tipo de Doação:</label>
+          <select id="tipo">
+            <option>Monetária</option>
+            <option>Material</option>
+          </select>
+        </div>
+        <div>
+          <label>Valor ou Descrição:</label>
+          <textarea id="valor" rows="2" required></textarea>
+        </div>
+        <button type="submit">Registrar Doação</button>
+      </form>
+      <table id="listaDoacoes">
+        <thead>
+          <tr>
+            <th>Doador</th>
+            <th>Tipo</th>
+            <th>Valor/Descrição</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const voluntarios = [];
+    const doacoes = [];
+
+    document.getElementById('formVoluntario').addEventListener('submit', e => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      const habilidades = document.getElementById('habilidades').value;
+      const disponibilidade = document.getElementById('disponibilidade').value;
+
+      voluntarios.push({ nome, email, habilidades, disponibilidade });
+      atualizarVoluntarios();
+      e.target.reset();
+    });
+
+    function atualizarVoluntarios() {
+      const tbody = document.querySelector('#listaVoluntarios tbody');
+      tbody.innerHTML = '';
+      voluntarios.forEach(v => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${v.nome}</td><td>${v.email}</td><td>${v.habilidades}</td><td>${v.disponibilidade}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('formDoacao').addEventListener('submit', e => {
+      e.preventDefault();
+      const doador = document.getElementById('doador').value;
+      const tipo = document.getElementById('tipo').value;
+      const valor = document.getElementById('valor').value;
+      const data = new Date().toLocaleDateString('pt-BR');
+
+      doacoes.push({ doador, tipo, valor, data });
+      atualizarDoacoes();
+      e.target.reset();
+    });
+
+    function atualizarDoacoes() {
+      const tbody = document.querySelector('#listaDoacoes tbody');
+      tbody.innerHTML = '';
+      doacoes.forEach(d => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${d.doador}</td><td>${d.tipo}</td><td>${d.valor}</td><td>${d.data}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+  </script>
+</body>
+</html>
